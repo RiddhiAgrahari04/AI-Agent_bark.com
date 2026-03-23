@@ -205,7 +205,7 @@ def scrape_leads():
             # ------------------------
             analysis = analyze_lead_with_llm(lead)
 
-            # 🔥 FORCE CORRECTION
+            
             if lead["budget_value"] >= 500 and analysis["score"] < 0.6:
                 analysis["score"] = 0.81
                 analysis["reason"] += " | Adjusted: good budget"
@@ -215,7 +215,7 @@ def scrape_leads():
 
             pitch = None
 
-            # 🔥 GENERATE PITCH
+            # GENERATE PITCH
             if analysis["score"] > 0.8:
                 pitch = generate_pitch(lead)
                 print("\nPitch:\n", pitch)
